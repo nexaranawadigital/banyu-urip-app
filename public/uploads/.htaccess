@@ -1,0 +1,4 @@
+# Larang keras eksekusi script PHP atau program apapun di dalam folder upload
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phps|cgi|pl|exe|sh)$">
+    Require all denied
+</FilesMatch>

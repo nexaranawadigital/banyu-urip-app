@@ -1,0 +1,22 @@
+# Matikan daftar isi direktori agar struktur file tidak terlihat publik
+Options -Indexes
+
+# Blokir akses ke file sensitif berawalan titik (.env, .git, .htaccess)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Header Pertahanan Browser (Anti Clickjacking & MIME Sniffing)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Arahkan semua rute ke pintu masuk tunggal index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
